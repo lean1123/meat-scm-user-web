@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/* CSS Reset */
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f9fa;
+  color: #333;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+#root {
+  isolation: isolate;
+  min-height: 100vh;
+}
+
+/* TraceVerified inspired color scheme */
+:root {
+  --primary-green: #2d5a27;
+  --light-green: #5cb85c;
+  --dark-green: #1a3b17;
+  --accent-orange: #f57c00;
+  --gray-light: #f8f9fa;
+  --gray-medium: #6c757d;
+  --gray-dark: #343a40;
+  --white: #ffffff;
+  --text-primary: #333333;
+  --text-secondary: #666666;
+}
+
+/* Custom utility classes */
+.text-primary-green {
+  color: var(--primary-green);
+}
+.bg-primary-green {
+  background-color: var(--primary-green);
+}
+.text-light-green {
+  color: var(--light-green);
+}
+.bg-light-green {
+  background-color: var(--light-green);
+}
+.text-accent-orange {
+  color: var(--accent-orange);
+}
+.bg-accent-orange {
+  background-color: var(--accent-orange);
+}
+
+.hero-section {
+  background: linear-gradient(
+    135deg,
+    var(--primary-green) 0%,
+    var(--light-green) 100%
+  );
+}
+
+.card-shadow {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.hover-lift {
+  transition: transform 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+}
