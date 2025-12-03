@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { useLocation } from "react-router-dom";
 import { logout } from "../../features/auth/authSlice";
 import { useAppDispatch, useAppSelector } from "../../hooks/redux";
 import LogoSection from "./LogoSection";
@@ -11,9 +10,6 @@ const Navbar: React.FC = () => {
   const user = useAppSelector((state) => state.auth.user);
   const [searchQuery, setSearchQuery] = useState("");
 
-  const location = useLocation();
-  const isHome = location.pathname === "/";
-
   const handleLogout = () => {
     dispatch(logout());
   };
@@ -24,50 +20,29 @@ const Navbar: React.FC = () => {
   };
 
   return (
-    <>
-      <nav
-        className={
-          isHome
-            ? "shadow-lg w-full h-screen relative"
-            : "bg-green-200 shadow-lg"
-        }
-        style={{
-          backgroundColor: isHome ? undefined : "#059669",
-          backgroundImage: isHome
-            ? "linear-gradient(rgba(5,150,105,0.6), rgba(255,255,255,0.2)), url('https://images.pexels.com/photos/96715/pexels-photo-96715.jpeg')"
-            : undefined,
-          backgroundSize: isHome ? "cover" : undefined,
-          backgroundPosition: isHome ? "center" : undefined,
-          boxShadow: "0 10px 25px -3px rgba(0, 0, 0, 0.1)",
-          position: isHome ? "relative" : "sticky",
-          top: isHome ? undefined : 0,
-          zIndex: 50,
-        }}
-      >
-        <div
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
-          style={{ maxWidth: "80rem", margin: "0 auto", padding: "0 16px" }}
-        >
-          <div
-            className="flex justify-between items-center h-16"
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              height: "64px",
-            }}
-          >
-            <LogoSection />
+    <nav
+      className="sticky top-0 z-50 w-full bg-[#0B1B3F] shadow-md"
+      style={{ boxShadow: "0 10px 25px -3px rgba(0,0,0,0.1)" }}
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between">
+          {/* Left: Logo */}
+          <LogoSection />
+
+          {/* Center: Search */}
+          <div className="flex-1 px-4">
             <SearchBox
               value={searchQuery}
               onChange={setSearchQuery}
               onSubmit={handleSearchSubmit}
             />
-            <NavLinks user={user} onLogout={handleLogout} />
           </div>
+
+          {/* Right: User menu */}
+          <NavLinks user={user} onLogout={handleLogout} />
         </div>
-      </nav>
-    </>
+      </div>
+    </nav>
   );
 };
 

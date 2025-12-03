@@ -1,111 +1,111 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import NotificationBell from "../specific/nav/NotificationBell";
 
+interface UserLike {
+  name?: string;
+  fullName?: string;
+  username?: string;
+  email?: string;
+}
+
 interface NavLinksProps {
-  user: { name: string } | null;
+  user: UserLike | null;
   onLogout: () => void;
 }
 
-const NavLinks: React.FC<NavLinksProps> = ({ user, onLogout }) => {
+const getDisplayName = (user: UserLike | null): string => {
+  if (!user) return "";
   return (
-    <div
-      className="flex items-center space-x-4"
-      style={{ display: "flex", alignItems: "center", gap: "32px" }}
-    >
-      <div>
-        <Link
-          to="/news"
-          className="text-white font-semibold hover:text-green-100"
-          style={{
-            color: "#fff",
-            fontWeight: "600",
-            textDecoration: "none",
-            fontSize: "16px",
-          }}
-        >
-          Tin tức
-        </Link>
-      </div>
+    user.name || user.fullName || user.username || user.email || "Người dùng"
+  );
+};
 
-      <div>
-        <Link
-          to="/scan-qr"
-          className="text-white font-semibold hover:text-green-100"
-          style={{
-            color: "#fff",
-            fontWeight: "600",
-            textDecoration: "none",
-            fontSize: "16px",
-          }}
-        >
-          Truy xuất nguồn gốc
-        </Link>
-      </div>
+const NavLinks: React.FC<NavLinksProps> = ({ user, onLogout }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
-      <div>
-        <NotificationBell />
-      </div>
+  const displayName = getDisplayName(user);
+  const avatarInitial = displayName.charAt(0).toUpperCase();
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  return (
+    <div className="flex items-center gap-8">
+      <NotificationBell />
 
       {user ? (
-        <div
-          className="flex items-center space-x-4"
-          style={{ display: "flex", alignItems: "center", gap: "16px" }}
-        >
-          <span
-            className="text-white font-medium"
-            style={{ color: "#fff", fontWeight: "500", fontSize: "14px" }}
-          >
-            Xin chào, {user.name}
-          </span>
+        <div className="relative" ref={dropdownRef}>
           <button
-            onClick={onLogout}
-            className="text-white hover:text-green-100 px-4 py-2 rounded-md border border-white/20 hover:border-white/40 transition-all font-semibold"
-            style={{
-              color: "#fff",
-              padding: "8px 16px",
-              borderRadius: "6px",
-              border: "1px solid rgba(255, 255, 255, 0.2)",
-              backgroundColor: "transparent",
-              fontWeight: "600",
-              fontSize: "14px",
-              cursor: "pointer",
-            }}
+            onClick={() => setIsOpen(!isOpen)}
+            className="flex items-center gap-3 focus:outline-none hover:opacity-90 transition"
           >
-            Đăng xuất
+            <div className="h-9 w-9 rounded-full bg-green-500 flex items-center justify-center text-white font-semibold border-2 border-transparent hover:border-green-200 transition">
+              {avatarInitial}
+            </div>
+            <div className="flex flex-col items-start">
+              <span className="text-white text-sm font-medium leading-tight">
+                {displayName}
+              </span>
+              <span className="text-green-200 text-xs">Đã đăng nhập</span>
+            </div>
+            <svg
+              className={`w-4 h-4 text-white transition-transform ${
+                isOpen ? "rotate-180" : ""
+              }`}
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                d="M19 9l-7 7-7-7"
+              />
+            </svg>
           </button>
+
+          {isOpen && (
+            <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50 ring-1 ring-black ring-opacity-5 animation-fade-in">
+              <button
+                onClick={() => {
+                  setIsOpen(false);
+                  onLogout();
+                }}
+                className="block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-100 font-medium"
+              >
+                Đăng xuất
+              </button>
+            </div>
+          )}
         </div>
       ) : (
-        <>
-          <div>
-            <Link
-              to="/login"
-              className="text-white font-semibold hover:text-green-100"
-              style={{
-                color: "#fff",
-                fontWeight: "600",
-                textDecoration: "none",
-                fontSize: "16px",
-              }}
-            >
-              Đăng nhập
-            </Link>
-          </div>
-          <div>
-            <Link
-              to="/register"
-              className="text-white font-semibold hover:text-green-100"
-              style={{
-                color: "#fff",
-                fontWeight: "600",
-                textDecoration: "none",
-                fontSize: "16px",
-              }}
-            >
-              Đăng ký
-            </Link>
-          </div>
-        </>
+        <div className="flex items-center gap-4">
+          <Link
+            to="/login"
+            className="text-white font-semibold text-sm hover:text-green-100"
+          >
+            Đăng nhập
+          </Link>
+          <Link
+            to="/register"
+            className="text-white font-semibold text-sm hover:text-green-100"
+          >
+            Đăng ký
+          </Link>
+        </div>
       )}
     </div>
   );

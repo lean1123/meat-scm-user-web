@@ -1,26 +1,34 @@
 import { AnimatePresence } from "framer-motion";
 import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 import MainLayout from "../components/layout/MainLayout";
-import NewsDetail from "../components/news/NewsDetail";
-import LoginPage from "../pages/LoginPage";
-import NewsPage from "../pages/NewsPage";
-import NotificationsPage from "../pages/NotificationsPage";
-import QRScannerPage from "../pages/QRScannerPage";
-import RegisterPage from "../pages/RegisterPage";
-import TraceabilityPage from "../pages/TraceabilityPage";
-import ProtectedRoute from "./ProtectedRoute";
 import HomePage from "../pages/HomePage";
+import LoginPage from "../pages/LoginPage";
+import NotificationsPage from "../pages/NotificationsPage";
+import FacilitiesPage from "../pages/FacilitiesPage";
+import UserRegistrationPage from "../pages/UserRegistrationPage";
+import ProductsPage from "../pages/ProductsPage";
+import ReplenishmentRequestsPage from "../pages/ReplenishmentRequestsPage";
+import FacilityDetailPage from "../pages/FacilityDetailPage";
+import ProtectedRoute from "./ProtectedRoute";
 
 const AppRoutes = () => (
   <Router>
     <AnimatePresence mode="wait">
       <Routes>
         <Route path="/login" element={<LoginPage />} />
-        <Route path="/register" element={<RegisterPage />} />
         <Route element={<MainLayout />}>
           <Route path="/" element={<HomePage />} />
-          <Route path="/scan-qr" element={<QRScannerPage />} />
-          <Route path="/news" element={<NewsPage />} />
+          <Route path="/facilities" element={<FacilitiesPage />} />
+          <Route path="/products" element={<ProductsPage />} />
+          <Route
+            path="/replenishment-requests"
+            element={<ReplenishmentRequestsPage />}
+          />
+          <Route path="/user-registration" element={<UserRegistrationPage />} />
+          <Route
+            path="/facilities/:facilityID"
+            element={<FacilityDetailPage />}
+          />
           <Route
             path="/notifications"
             element={
@@ -29,8 +37,6 @@ const AppRoutes = () => (
               </ProtectedRoute>
             }
           />
-          <Route path="/traceability" element={<TraceabilityPage />} />
-          <Route path="news/:id" element={<NewsDetail />} />
         </Route>
       </Routes>
     </AnimatePresence>

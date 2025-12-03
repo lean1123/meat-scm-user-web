@@ -2,7 +2,7 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import { motion } from "framer-motion";
 import { useAppDispatch, useAppSelector } from "../../hooks/redux";
-import { loginUser } from "../../features/auth/authSlice";
+import { getProfile, loginUser } from "../../features/auth/authSlice";
 import { useNavigate } from "react-router-dom";
 
 interface LoginFormInputs {
@@ -20,9 +20,10 @@ const LoginForm: React.FC = () => {
   } = useForm<LoginFormInputs>();
   const auth = useAppSelector((state) => state.auth);
 
-  const onSubmit = (data: LoginFormInputs) => {
-    dispatch(loginUser(data));
-    navigate("/news");
+  const onSubmit = async (data: LoginFormInputs) => {
+    await dispatch(loginUser(data));
+    await dispatch(getProfile());
+    navigate("/");
   };
 
   return (

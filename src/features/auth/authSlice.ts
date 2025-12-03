@@ -23,17 +23,13 @@ export const loginUser = createAsyncThunk(
     { rejectWithValue }
   ) => {
     try {
-      // const response = await apiClient.post<AuthResponse>(
-      //   "/auth/login",
-      //   credentials
-      // );
-      // return response.data;
+      const response = await apiClient.post<AuthResponse>(
+        "/auth/login",
+        credentials
+      );
+      console.log("Login data: ", response.data);
 
-      return {
-        // Mock response for demonstration purposes
-        user: { id: "1", email: credentials.email, name: "Test User" },
-        token: "mock-token-12345",
-      };
+      return response.data;
     } catch (err: unknown) {
       const error = err as { response?: { data?: { message?: string } } };
       return rejectWithValue(error.response?.data?.message || "Login failed");
@@ -57,6 +53,23 @@ export const registerUser = createAsyncThunk(
       const error = err as { response?: { data?: { message?: string } } };
       return rejectWithValue(
         error.response?.data?.message || "Register failed"
+      );
+    }
+  }
+);
+
+export const getProfile = createAsyncThunk(
+  "auth/getProfile",
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await apiClient.get<User>("/profile/me");
+      console.log("Profile Data: ", response.data);
+
+      return response.data;
+    } catch (err: unknown) {
+      const error = err as { response?: { data?: { message?: string } } };
+      return rejectWithValue(
+        error.response?.data?.message || "Fetch profile failed"
       );
     }
   }
@@ -100,6 +113,18 @@ const authSlice = createSlice({
         localStorage.setItem("token", action.payload.token);
       })
       .addCase(registerUser.rejected, (state, action) => {
+        state.status = "failed";
+        state.error = action.payload as string;
+      })
+      .addCase(getProfile.pending, (state) => {
+        state.status = "loading";
+        state.error = null;
+      })
+      .addCase(getProfile.fulfilled, (state, action) => {
+        state.status = "succeeded";
+        state.user = action.payload;
+      })
+      .addCase(getProfile.rejected, (state, action) => {
         state.status = "failed";
         state.error = action.payload as string;
       });
